@@ -56,11 +56,11 @@ Relasi:
 
 - PHP 8.2+ dan Laravel 12 (Eloquent ORM, migration, seeder, Gate, middleware)
 - Blade Template, Bootstrap 5.3, Bootstrap Icons
-- Databas MySQL
+- Database MySQL
 
 ## Cara Menjalankan Aplikasi
 
-Prasyarat: PHP 8.2+ (ekstensi `sqlite3`, `mbstring`, `xml`, `curl`) dan Composer.
+Prasyarat: PHP 8.2+ (ekstensi `zip`, `pdo_mysql`, `mbstring`, `xml`, `curl`), Composer, dan MySQL (XAMPP).
 
 ```bash
 # 1. Ambil source code
@@ -70,29 +70,14 @@ cd portal-berita
 # 2. Install dependency
 composer install
 
-# 3. Siapkan konfigurasi dan database
-cp .env.example .env            
+# 3. Siapkan konfigurasi (gunakan 'copy' di Windows CMD atau 'cp' di Git Bash/Mac/Linux)
+copy .env.example .env
 php artisan key:generate
-
-# 4. Buat tabel dan isi data awal
-php artisan migrate --seed
-
-# 5. Link penyimpanan thumbnail
-php artisan storage:link
-
-# 6. Jalankan server
-php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`. Panel admin ada di `http://127.0.0.1:8000/login`.
+4. Buat database baru bernama **`portal_berita`** (collation `utf8mb4_unicode_ci`) di phpMyAdmin, lalu buka file `.env` dan sesuaikan pengaturan database menjadi:
 
-**Akun demo Admin Utama:** `admin@berita.test` / `password123`
-
-### Memakai MySQL (opsional)
-
-Ubah di `.env`:
-
-```
+```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -101,6 +86,21 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Buat database `portal_berita` terlebih dahulu, lalu jalankan `php artisan migrate --seed`.
+5. Jalankan migrasi tabel, link penyimpanan gambar, dan nyalakan server:
+
+```bash
+# Buat tabel dan isi data awal
+php artisan migrate --seed
+
+# Link penyimpanan thumbnail
+php artisan storage:link
+
+# Jalankan server
+php artisan serve
+```
+
+Buka `http://127.0.0.1:8000`. Panel admin ada di `http://127.0.0.1:8000/login`.
+
+**Akun demo Admin Utama:** `admin@berita.test` / `password123`
 
 > File `.env` berisi konfigurasi lokal dan **tidak** diunggah ke GitHub (sudah ada di `.gitignore`).
