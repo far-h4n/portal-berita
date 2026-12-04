@@ -10,7 +10,7 @@ untuk memenuhi **Tugas Pengganti UTS** mata kuliah Penerapan Teknologi Internet.
 | Farhan Awaludin | 10124154 |
 | Mohammad Azril | 10124148 |
 
-Kelas: [IF-4]
+Kelas: IF-4
 
 ## Deskripsi Aplikasi
 
