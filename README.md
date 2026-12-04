@@ -70,10 +70,9 @@ cd portal-berita
 # 2. Install dependency
 composer install
 
-# 3. Siapkan konfigurasi dan database (SQLite)
+# 3. Siapkan konfigurasi dan database
 cp .env.example .env            
 php artisan key:generate
-touch database/database.sqlite  
 
 # 4. Buat tabel dan isi data awal
 php artisan migrate --seed
